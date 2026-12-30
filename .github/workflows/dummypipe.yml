@@ -33,7 +33,7 @@ jobs:
 
       - name: Validate Python Files
         run: |
-          python -m py_compile login.py recharge.py
+          python -m py_compile gpaylogin.py gpayrecharge.py
           echo "Python syntax validation successful!"
 
       - name: Pipeline Success
