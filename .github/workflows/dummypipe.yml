@@ -1,0 +1,44 @@
+name: dummypipe
+
+"on":
+  push:
+    branches: ["dummy"]
+
+  pull_request:
+    branches: ["dummy"]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Display Python Version and Files
+        run: |
+          python --version
+          echo "Project Files:"
+          ls -la
+
+      - name: Validate Python Files
+        run: |
+          python -m py_compile login.py recharge.py
+          echo "Python syntax validation successful!"
+
+      - name: Pipeline Success
+        run: |
+          echo "=================================="
+          echo "Python CI Pipeline Completed!"
+          echo "All validation steps passed."
+          echo "=================================="
