@@ -13,4 +13,7 @@ def login():
     else:
         print("Invalid username or password.")
         return False
+    print("Login process completed.")
+    else:
+        print("Login process completed.")   
     
