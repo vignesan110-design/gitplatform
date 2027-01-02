@@ -1,0 +1,66 @@
+name: advance
+env:
+   app_name: phonepay
+   app_env: dev
+   app_version: 1.0.0
+
+on:
+  push:
+    branch:
+       - main
+
+
+  workflow_dispatch:
+         
+
+  jobs:
+    build:
+      run-on: ubuntu-latest
+
+      steps:
+        - name: checkout Repo
+          uses: actions/checkout@v7
+
+        - name: display bulid message
+          run: echo "starting the build process"
+
+        - name: display application name
+          run: echo :"app name is ${{ env.app_name }}""
+        - name: display environment
+          run: echo "env  is ${{env.app_env }}"  
+        - name: display application version
+          run: echo "app version is ${{ env.app_version }}"
+
+    test:
+      run-on: ubuntu-latest
+      needs: build
+      stpes: 
+        - name: display testing message
+          run: echo "testing is completed"
+
+        - name: display application name
+          run: echo :"app name is ${{ env.app_name }}""
+        - name: display environment
+          run: echo "env  is ${{env.app_env }}"  
+        - name: display application version
+          run: echo "app version is ${{ env.app_version }}"
+
+    deploy:
+      run-on: ubuntu-latest
+      needs: test
+      stpes: 
+        - name: display diployment message
+          run: echo "starting the deployment process"
+
+        - name: display application name
+          run: echo :"app name is ${{ env.app_name }}""
+        - name: display environment
+          run: echo "env  is ${{env.app_env }}"  
+        - name: display application version
+          run: echo "app version is ${{ env.app_version }}"
+      
+
+        
+
+
+               
