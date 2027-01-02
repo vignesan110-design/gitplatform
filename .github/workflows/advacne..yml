@@ -25,7 +25,7 @@ on:
           run: echo "starting the build process"
 
         - name: print env variables
-              run: |
+          run: |
                 echo "APP NAME: ${{ env.app name }}"
                 echo "APP VERSION: ${{ env.app version }}"
                 echo "APP ENV: ${{ env.app env }}"
@@ -38,7 +38,7 @@ on:
           run: echo "testing is completed"
 
         - name: print env variables
-              run: |
+          run: |
                 echo "APP NAME: ${{ env.app name }}"
                 echo "APP VERSION: ${{ env.app version }}"
                 echo "APP ENV: ${{ env.app env }}"
@@ -51,7 +51,7 @@ on:
           run: echo "starting the deployment process"
 
         - name: print env variables
-              run: |
+          run: |
                 echo "APP NAME: ${{ env.app name }}"
                 echo "APP VERSION: ${{ env.app version }}"
                 echo "APP ENV: ${{ env.app env }}"
