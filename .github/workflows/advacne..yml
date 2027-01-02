@@ -26,10 +26,10 @@ on:
 
         - name: print env variables
           run: |
-                echo "APP NAME: ${{ env.app name }}"
-                echo "APP VERSION: ${{ env.app version }}"
-                echo "APP ENV: ${{ env.app env }}"
-    
+                echo "app name: ${{ env.app name }}"
+                echo "app version: ${{ env.app version }}"
+                echo "app env: ${{ env.app env }}"
+
     test:
       run-on: ubuntu-latest
       needs: build
@@ -39,9 +39,9 @@ on:
 
         - name: print env variables
           run: |
-                echo "APP NAME: ${{ env.app name }}"
-                echo "APP VERSION: ${{ env.app version }}"
-                echo "APP ENV: ${{ env.app env }}"
+                echo "app name: ${{ env.app name }}"
+                echo "app version: ${{ env.app version }}"
+                echo "app env: ${{ env.app env }}"
 
     deploy:
       run-on: ubuntu-latest
@@ -52,9 +52,9 @@ on:
 
         - name: print env variables
           run: |
-                echo "APP NAME: ${{ env.app name }}"
-                echo "APP VERSION: ${{ env.app version }}"
-                echo "APP ENV: ${{ env.app env }}"
+                echo "app name: ${{ env.app name }}"
+                echo "app version: ${{ env.app version }}"
+                echo "app env: ${{ env.app env }}"
       
 
         
