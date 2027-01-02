@@ -24,40 +24,37 @@ on:
         - name: display bulid message
           run: echo "starting the build process"
 
-        - name: display application name
-          run: echo "app name is ${{ env.app_name }}"
-        - name: display environment
-          run: echo "env is ${{env.app_env }}"  
-        - name: display application version     
-          run: echo "app version is ${{ env.app_version }}"
-
+        - name: print env variables
+              run: |
+                echo "APP NAME: ${{ env.APP NAME }}"
+                echo "APP VERSION: ${{ env.APP VERSION }}"
+                echo "APP ENV: ${{ env.APP ENV }}"
+    
     test:
       run-on: ubuntu-latest
       needs: build
-      stpes: 
+      steps: 
         - name: display testing message
           run: echo "testing is completed"
 
-        - name: display application name
-          run: echo "app name is ${{ env.app_name }}"
-        - name: display environment
-          run: echo "env is ${{env.app_env }}"  
-        - name: display application version     
-          run: echo "app version is ${{ env.app_version }}"
+        - name: print env variables
+              run: |
+                echo "APP NAME: ${{ env.APP NAME }}"
+                echo "APP VERSION: ${{ env.APP VERSION }}"
+                echo "APP ENV: ${{ env.APP ENV }}"
 
     deploy:
       run-on: ubuntu-latest
       needs: test
-      stpes: 
+      steps: 
         - name: display diployment message
           run: echo "starting the deployment process"
 
-        - name: display application name
-          run: echo "app name is ${{ env.app_name }}"
-        - name: display environment
-          run: echo "env is ${{env.app_env }}"  
-        - name: display application version     
-          run: echo "app version is ${{ env.app_version }}"
+        - name: print env variables
+              run: |
+                echo "APP NAME: ${{ env.APP NAME }}"
+                echo "APP VERSION: ${{ env.APP VERSION }}"
+                echo "APP ENV: ${{ env.APP ENV }}"
       
 
         
