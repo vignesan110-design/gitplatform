@@ -1,63 +1,59 @@
+
 name: advance
+
 env:
-   app_name: phonepay
-   app_env: dev
-   app_version: 1.0.0
+  app_name: phonepay
+  app_env: dev
+  app_version: 1.0.0
 
 on:
   push:
-    branch:
-       - main
-
+    branches:
+      - main
 
   workflow_dispatch:
-         
 
-  jobs:
-    build:
-      run-on: ubuntu-latest
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: checkout Repo
-          uses: actions/checkout@v7
+    steps:
+      - name: checkout Repo
+        uses: actions/checkout@v7
 
-        - name: display bulid message
-          run: echo "starting the build process"
+      - name: display build message
+        run: echo "starting the build process"
 
-        - name: print env variables
-          run: |
-                echo "app name: ${{ env.app name }}"
-                echo "app version: ${{ env.app version }}"
-                echo "app env: ${{ env.app env }}"
+      - name: print env variables
+        run: |
+          echo "app name: ${{ env.app_name }}"
+          echo "app version: ${{ env.app_version }}"
+          echo "app env: ${{ env.app_env }}"
 
-    test:
-      run-on: ubuntu-latest
-      needs: build
-      stpes: 
-        - name: display testing message
-          run: echo "testing is completed"
+  test:
+    runs-on: ubuntu-latest
+    needs: build
 
-        - name: print env variables
-          run: |
-                echo "app name: ${{ env.app name }}"
-                echo "app version: ${{ env.app version }}"
-                echo "app env: ${{ env.app env }}"
+    steps:
+      - name: display testing message
+        run: echo "testing is completed"
 
-    deploy:
-      run-on: ubuntu-latest
-      needs: test
-      stpes: 
-        - name: display diployment message
-          run: echo "starting the deployment process"
+      - name: print env variables
+        run: |
+          echo "app name: ${{ env.app_name }}"
+          echo "app version: ${{ env.app_version }}"
+          echo "app env: ${{ env.app_env }}"
 
-        - name: print env variables
-          run: |
-                echo "app name: ${{ env.app name }}"
-                echo "app version: ${{ env.app version }}"
-                echo "app env: ${{ env.app env }}"
-      
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
 
-        
+    steps:
+      - name: display deployment message
+        run: echo "starting the deployment process"
 
-
-               
+      - name: print env variables
+        run: |
+          echo "app name: ${{ env.app_name }}"
+          echo "app version: ${{ env.app_version }}"
+          echo "app env: ${{ env.app_env }}"
