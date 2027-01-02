@@ -27,8 +27,8 @@ on:
         - name: display application name
           run: echo "app name is ${{ env.app_name }}"
         - name: display environment
-          run: echo "env  is ${{env.app_env }}"  
-        - name: display application version
+          run: echo "env is ${{env.app_env }}"  
+        - name: display application version     
           run: echo "app version is ${{ env.app_version }}"
 
     test:
@@ -41,8 +41,8 @@ on:
         - name: display application name
           run: echo "app name is ${{ env.app_name }}"
         - name: display environment
-          run: echo "env  is ${{env.app_env }}"  
-        - name: display application version
+          run: echo "env is ${{env.app_env }}"  
+        - name: display application version     
           run: echo "app version is ${{ env.app_version }}"
 
     deploy:
@@ -56,7 +56,7 @@ on:
           run: echo "app name is ${{ env.app_name }}"
         - name: display environment
           run: echo "env is ${{env.app_env }}"  
-        - name: display application version
+        - name: display application version     
           run: echo "app version is ${{ env.app_version }}"
       
 
